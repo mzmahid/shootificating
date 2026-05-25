@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://hu0f70x31iga"]
+
+[ext_resource type="PackedScene" uid="uid://dre4n32yt3iqi" path="res://scenes/player.tscn" id="2_qchbg"]
+[ext_resource type="Script" uid="uid://b2koggx5oqvkm" path="res://scripts/spawn_manager.gd" id="3_kddj0"]
+[ext_resource type="PackedScene" uid="uid://dk5ckwy2pjrqs" path="res://scenes/window.tscn" id="3_q8s1k"]
+[ext_resource type="Script" uid="uid://bqnb07j7vpcx4" path="res://scripts/gore.gd" id="4_q8s1k"]
+
+[node name="playground" type="Node2D" unique_id=1051969283]
+
+[node name="player" parent="." unique_id=982063372 instance=ExtResource("2_qchbg")]
+unique_name_in_owner = true
+scale = Vector2(0.205, 0.205)
+_accelaration = 4.0
+
+[node name="window1" parent="." unique_id=671698580 instance=ExtResource("3_q8s1k")]
+position = Vector2(-15, -536)
+
+[node name="window2" parent="." unique_id=876422320 instance=ExtResource("3_q8s1k")]
+position = Vector2(-1076, -3)
+_isopen = true
+
+[node name="window3" parent="." unique_id=2074339183 instance=ExtResource("3_q8s1k")]
+position = Vector2(980, -10)
+
+[node name="spawnManager" type="Node" parent="." unique_id=187131631]
+script = ExtResource("3_kddj0")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=858270870]
+zoom = Vector2(0.51, 0.51)
+
+[node name="gore_manager" type="Node" parent="." unique_id=2144857300]
+script = ExtResource("4_q8s1k")

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bgrjitwk0s804"]
+
+[ext_resource type="Script" uid="uid://gae47fyuetbq" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" uid="uid://cs57p486niotr" path="res://assets/Laser Sprites/33.png" id="2_y25gk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mkf8s"]
+radius = 8.0
+
+[node name="bullet" type="Area2D" unique_id=990111077]
+script = ExtResource("1_y25gk")
+_speed = 4000.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=77851163]
+visible = false
+shape = SubResource("CircleShape2D_mkf8s")
+
+[node name="bullet" type="Sprite2D" parent="." unique_id=280142766]
+position = Vector2(-68, 0)
+texture = ExtResource("2_y25gk")
+
+[node name="Timer" type="Timer" parent="." unique_id=1871147218]
+one_shot = true
+autostart = true
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1131078705]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

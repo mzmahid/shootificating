@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bpahujomq5f3l"]
+
+[ext_resource type="Script" uid="uid://4klonar5fklx" path="res://scripts/weapon.gd" id="1_uxn4k"]
+[ext_resource type="Texture2D" uid="uid://cb76a6j4u4wy7" path="res://assets/Free 2D Animated Vector Game Character Sprites/Weapons/weaponR3_centered.png" id="2_bmw2d"]
+[ext_resource type="Texture2D" uid="uid://cfulhsgberota" path="res://assets/Free 2D Animated Vector Game Character Sprites/Extras/muzzle.png" id="3_bmw2d"]
+
+[node name="weapon" type="Marker2D" unique_id=1701965258]
+rotation = 1.5707964
+script = ExtResource("1_uxn4k")
+
+[node name="weapon_body" type="Sprite2D" parent="." unique_id=1897335432]
+position = Vector2(47.000004, 15.999992)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("2_bmw2d")
+
+[node name="muzzle" type="Marker2D" parent="weapon_body" unique_id=229411881]
+position = Vector2(703.0303, -6.060619)
+scale = Vector2(3.0303025, 3.0303025)
+
+[node name="muzzle_flash" type="Sprite2D" parent="weapon_body/muzzle" unique_id=1932258692]
+visible = false
+scale = Vector2(0.121, 0.121)
+texture = ExtResource("3_bmw2d")

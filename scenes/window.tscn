@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dk5ckwy2pjrqs"]
+
+[ext_resource type="Texture2D" uid="uid://bgf2nc7jg2pum" path="res://assets/broken_window.png" id="1_oya5r"]
+[ext_resource type="Script" uid="uid://dspa68ibe00ys" path="res://scripts/window.gd" id="1_to7fh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oya5r"]
+size = Vector2(100.5, 91)
+
+[node name="Area2D" type="Area2D" unique_id=671698580]
+script = ExtResource("1_to7fh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1081135170]
+texture = ExtResource("1_oya5r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=641158120]
+position = Vector2(48, 3)
+shape = SubResource("RectangleShape2D_oya5r")
+
+[node name="Timer" type="Timer" parent="." unique_id=625538339]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

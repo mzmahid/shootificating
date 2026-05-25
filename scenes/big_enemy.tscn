@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bjbn2kmatukqe"]
+
+[ext_resource type="Texture2D" uid="uid://bk13dvfdgdcyd" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_0.png" id="1_3kfvy"]
+[ext_resource type="Script" uid="uid://5bo127ddjghi" path="res://scripts/big_enemy_2.gd" id="1_ck2oj"]
+[ext_resource type="Shader" uid="uid://cojkodbpo6pwx" path="res://shaders/big_enemy.gdshader" id="1_ryc3d"]
+[ext_resource type="Texture2D" uid="uid://ic6au8aqtv66" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_1.png" id="2_ryc3d"]
+[ext_resource type="Texture2D" uid="uid://y6d2u8e8egjt" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_2.png" id="3_ck2oj"]
+[ext_resource type="Texture2D" uid="uid://bf2xwepn4gx8u" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_3.png" id="4_xu1fv"]
+[ext_resource type="Texture2D" uid="uid://br200bkh4vh5h" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_4.png" id="5_xc8v8"]
+[ext_resource type="Texture2D" uid="uid://xsj7txxrx1d8" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_5.png" id="6_hc0jt"]
+[ext_resource type="Texture2D" uid="uid://bjs3te4kxvrfl" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_6.png" id="7_1fgva"]
+[ext_resource type="Texture2D" uid="uid://cwcfkv5dowkuv" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/death_4.png" id="7_gt54n"]
+[ext_resource type="Texture2D" uid="uid://nuqr8ch3bhnf" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/walk_7.png" id="8_d2rsh"]
+[ext_resource type="Texture2D" uid="uid://ck4p5tmwvnpxb" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/death_5.png" id="8_kmuih"]
+[ext_resource type="Texture2D" uid="uid://dqfmutlapplin" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/death_6.png" id="9_qp12m"]
+[ext_resource type="Texture2D" uid="uid://7486w87m52k0" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/death_7.png" id="10_8gnxb"]
+[ext_resource type="Texture2D" uid="uid://062kvyk43jg4" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/death_8.png" id="11_0jci6"]
+[ext_resource type="Texture2D" uid="uid://b513cthfurxxn" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Enemy/death_9.png" id="12_uu0m0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rhile"]
+shader = ExtResource("1_ryc3d")
+shader_parameter/outline_color = Color(0.82037646, 0.26465803, 0.17219144, 1)
+shader_parameter/outline_size = 10.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rhile"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_gt54n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kmuih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qp12m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_8gnxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0jci6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_uu0m0")
+}],
+"loop": false,
+"name": &"death",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3kfvy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ryc3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ck2oj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xu1fv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xc8v8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hc0jt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1fgva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_d2rsh")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xu1fv"]
+height = 36.115326
+
+[sub_resource type="Animation" id="Animation_ffs68"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eu7o2"]
+_data = {
+&"new_animation": SubResource("Animation_ffs68")
+}
+
+[node name="big_enemy" type="Area2D" unique_id=1665783308]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_ck2oj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=690293186]
+material = SubResource("ShaderMaterial_rhile")
+sprite_frames = SubResource("SpriteFrames_rhile")
+animation = &"death"
+frame = 5
+frame_progress = 1.0
+offset = Vector2(0, -450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1223216426]
+scale = Vector2(13.18, 13.18)
+shape = SubResource("CapsuleShape2D_xu1fv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1103520108]
+libraries/ = SubResource("AnimationLibrary_eu7o2")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
