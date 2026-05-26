@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://4klonar5fklx" path="res://scripts/weapon.gd" id="1_uxn4k"]
 [ext_resource type="Texture2D" uid="uid://cb76a6j4u4wy7" path="res://assets/Free 2D Animated Vector Game Character Sprites/Weapons/weaponR3_centered.png" id="2_bmw2d"]
 [ext_resource type="Texture2D" uid="uid://cfulhsgberota" path="res://assets/Free 2D Animated Vector Game Character Sprites/Extras/muzzle.png" id="3_bmw2d"]
+[ext_resource type="AudioStream" uid="uid://csngc0nceftxi" path="res://audio/gun_shot.wav" id="4_8fp1k"]
 
 [node name="weapon" type="Marker2D" unique_id=1701965258]
 rotation = 1.5707964
 script = ExtResource("1_uxn4k")
+cooldown_timer = 0.15
 
 [node name="weapon_body" type="Sprite2D" parent="." unique_id=1897335432]
 position = Vector2(47.000004, 15.999992)
@@ -21,3 +23,6 @@ scale = Vector2(3.0303025, 3.0303025)
 visible = false
 scale = Vector2(0.121, 0.121)
 texture = ExtResource("3_bmw2d")
+
+[node name="shot_sound" type="AudioStreamPlayer2D" parent="." unique_id=1106774196]
+stream = ExtResource("4_8fp1k")

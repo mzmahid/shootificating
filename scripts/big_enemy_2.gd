@@ -9,16 +9,16 @@ var _move_direction: Vector2 = Vector2.ZERO
 @export var _speed: float = 50.0
 var dying: bool = false
 
-
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	gore_manager = get_tree().get_first_node_in_group("gore_manager")
 
-
 func _physics_process(delta: float) -> void:
+	if not is_instance_valid(player):
+		queue_free()
+		return
 	_move_direction = global_position.direction_to(player.global_position)
 	if dying:
-		#anim_sprite.stop()
 		pass
 	elif position.distance_to(player.position) <= 20:
 		print("get hit by big boi")

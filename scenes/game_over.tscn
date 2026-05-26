@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cb8fwhvn2l5qq"]
+
+[sub_resource type="SystemFont" id="SystemFont_0nqlu"]
+font_names = PackedStringArray("Adwaita Mono")
+font_weight = 800
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_xeevv"]
+font = SubResource("SystemFont_0nqlu")
+font_size = 61
+font_color = Color(0.8370028, 0.30134264, 0.13238096, 1)
+outline_size = 3
+
+[node name="Control" type="Control" unique_id=813960473]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1148.0
+offset_bottom = 649.0
+
+[node name="Label" type="Label" parent="." unique_id=1729964096]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 212.0
+offset_right = 756.0
+offset_bottom = 329.0
+text = "Game Over"
+label_settings = SubResource("LabelSettings_xeevv")
+
+[node name="Button" type="Button" parent="." unique_id=230133813]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 341.0
+offset_right = 579.0
+offset_bottom = 372.0
+scale = Vector2(2, 2)
+text = "Restart"

@@ -10,7 +10,6 @@
 [node name="player" parent="." unique_id=982063372 instance=ExtResource("2_qchbg")]
 unique_name_in_owner = true
 scale = Vector2(0.205, 0.205)
-_accelaration = 4.0
 
 [node name="window1" parent="." unique_id=671698580 instance=ExtResource("3_q8s1k")]
 position = Vector2(-15, -536)

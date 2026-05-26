@@ -5,6 +5,8 @@ extends Area2D
 @export var _offset_angle: float = 10.0
 var offset: float
 
+func get_damage():
+	return _damage
 
 func _ready() -> void:
 	offset = randf_range(deg_to_rad(_offset_angle), -deg_to_rad(_offset_angle))

@@ -19,7 +19,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rhile"]
 shader = ExtResource("1_ryc3d")
-shader_parameter/outline_color = Color(0.82037646, 0.26465803, 0.17219144, 1)
+shader_parameter/outline_color = Color(0.80784315, 0.2784314, 0.07450981, 1)
 shader_parameter/outline_size = 10.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rhile"]
@@ -89,15 +89,15 @@ _data = {
 }
 
 [node name="big_enemy" type="Area2D" unique_id=1665783308]
+z_index = 5
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_ck2oj")
+_health = 50.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=690293186]
 material = SubResource("ShaderMaterial_rhile")
 sprite_frames = SubResource("SpriteFrames_rhile")
-animation = &"death"
-frame = 5
-frame_progress = 1.0
+animation = &"walk"
 offset = Vector2(0, -450)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1223216426]

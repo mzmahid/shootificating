@@ -2,14 +2,13 @@ extends Node
 
 const ENEMY = preload("uid://q4xeigx52wgt")
 const BIG_ENEMY = preload("uid://bjbn2kmatukqe")
-@onready var player: CharacterBody2D = %player
 
 var time: float = 2.0
 
-func get_random_unit_circle(center: Vector2, min: float, max: float):
+func get_random_unit_circle(center: Vector2, _min: float, _max: float):
 	var rand_angle = randf() * 2 * PI
 	var direction = Vector2.UP.rotated(rand_angle)
-	var dist = randf_range(min, max)
+	var dist = randf_range(_min, _max)
 	return center + direction * dist
 	
 func spawn(type: PackedScene):
@@ -18,7 +17,6 @@ func spawn(type: PackedScene):
 	enemy.global_position = spawn_position
 	get_tree().root.add_child(enemy)
 	pass
-	
 
 func _ready() -> void:
 	pass

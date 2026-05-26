@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const BULLET = preload("uid://bgrjitwk0s804")
+const GAME_OVER = preload("uid://cb8fwhvn2l5qq")
 @export var _speed = 500.0
 @export var _accelaration = 8.0
 @onready var sprite: AnimatedSprite2D = $live_flesh
@@ -27,24 +28,24 @@ func damage():
 		sprite.material = shader_material
 		return
 	health -= 1
-	is_invincible = trues
+	is_invincible = true
 	invincible_timer.start()
-	print(health)
 
 func _physics_process(delta: float) -> void:
 		
 	if health <= 0:
-		print("game over")
+		set_physics_process(false) 
+		GameManager._game_over()
+		return
 	
 	if Input.is_action_just_pressed("cancle"):
 		get_tree().quit()
 	move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	
 	var target_velocity = move_direction * _speed
 	velocity = velocity.move_toward(target_velocity, _accelaration * _speed * delta)
 	
+#flip sprite using mouse direction relavetive to player
 	var mouse_pos = get_global_mouse_position()
-	
 	if mouse_pos.x < global_position.x:
 		sprite.flip_h = true
 		weapon_body.flip_v = true
@@ -62,4 +63,3 @@ func _physics_process(delta: float) -> void:
 func _on_invincible_timer_timeout() -> void:
 	sprite.material = null
 	is_invincible = false
-	

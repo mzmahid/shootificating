@@ -149,9 +149,7 @@ animations = [{
 [node name="soul" type="CharacterBody2D" unique_id=982063372 groups=["player"]]
 z_index = 4
 script = ExtResource("1_wqfne")
-_speed = null
-_accelaration = null
-health = null
+health = 1
 
 [node name="Timer2" type="Timer" parent="." unique_id=1362126121]
 
@@ -173,5 +171,5 @@ position = Vector2(-62, 88)
 wait_time = 5.0
 
 [connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
-[connection signal="timeout" from="invincible_timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]
+[connection signal="timeout" from="invincible_timer" to="." method="_on_timer_timeout"]

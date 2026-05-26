@@ -9,6 +9,8 @@ radius = 8.0
 [node name="bullet" type="Area2D" unique_id=990111077]
 script = ExtResource("1_y25gk")
 _speed = 4000.0
+_damage = 1.0
+_offset_angle = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=77851163]
 visible = false

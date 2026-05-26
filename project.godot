@@ -15,6 +15,10 @@ run/main_scene="uid://hu0f70x31iga"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*uid://k0ahw4xg0q60"
+
 [input]
 
 ui_left={
