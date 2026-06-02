@@ -31,5 +31,6 @@ func _process(delta: float) -> void:
 			bullet.global_position = muzzle.global_position
 			bullet.global_rotation = muzzle.global_rotation
 			get_tree().root.add_child(bullet)
+			GameManager.camera.trigger_shake()
 	else:
 		shot_sound.stop()

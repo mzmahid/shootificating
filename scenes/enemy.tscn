@@ -138,7 +138,7 @@ height = 416.0
 z_index = 5
 scale = Vector2(0.25, 0.25)
 script = ExtResource("1_ile5s")
-_health = 5.0
+_health = 3.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=696108925]
 position = Vector2(0, -467)

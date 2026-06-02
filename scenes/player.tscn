@@ -151,7 +151,6 @@ animations = [{
 [node name="soul" type="CharacterBody2D" unique_id=982063372 groups=["player"]]
 z_index = 4
 script = ExtResource("1_wqfne")
-health = 1
 
 [node name="Timer2" type="Timer" parent="." unique_id=1362126121]
 
