@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://b2koggx5oqvkm" path="res://scripts/spawn_manager.gd" id="3_kddj0"]
 [ext_resource type="PackedScene" uid="uid://dk5ckwy2pjrqs" path="res://scenes/window.tscn" id="3_q8s1k"]
 [ext_resource type="Script" uid="uid://bqnb07j7vpcx4" path="res://scripts/gore.gd" id="4_q8s1k"]
+[ext_resource type="PackedScene" uid="uid://5nf6x2feiyx3" path="res://scenes/coin.tscn" id="5_mm0a5"]
+[ext_resource type="Script" uid="uid://dh84xibku7g5d" path="res://scripts/coin_manager.gd" id="6_o6wi6"]
+[ext_resource type="Script" uid="uid://dje34b74pdbg2" path="res://scripts/score.gd" id="7_emj6c"]
 
 [node name="playground" type="Node2D" unique_id=1051969283]
 
@@ -16,7 +19,6 @@ position = Vector2(-15, -536)
 
 [node name="window2" parent="." unique_id=876422320 instance=ExtResource("3_q8s1k")]
 position = Vector2(-1076, -3)
-_isopen = true
 
 [node name="window3" parent="." unique_id=2074339183 instance=ExtResource("3_q8s1k")]
 position = Vector2(980, -10)
@@ -29,3 +31,26 @@ zoom = Vector2(0.51, 0.51)
 
 [node name="gore_manager" type="Node" parent="." unique_id=2144857300]
 script = ExtResource("4_q8s1k")
+
+[node name="coin" parent="." unique_id=574752349 instance=ExtResource("5_mm0a5")]
+position = Vector2(-465, -127)
+
+[node name="coin_manager" type="Node" parent="." unique_id=88782582]
+script = ExtResource("6_o6wi6")
+
+[node name="Control" type="Control" parent="." unique_id=1325332070]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1076.0
+offset_top = -602.0
+offset_right = -1036.0
+offset_bottom = -562.0
+
+[node name="score" type="RichTextLabel" parent="Control" unique_id=1748156057]
+layout_mode = 0
+offset_right = 850.0
+offset_bottom = 110.0
+theme_override_font_sizes/normal_font_size = 64
+text = "Score: "
+script = ExtResource("7_emj6c")

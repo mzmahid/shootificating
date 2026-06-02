@@ -15,7 +15,7 @@ func spawn(type: PackedScene):
 	var spawn_position = get_random_unit_circle(Vector2.ZERO, 1000, 1200)
 	var enemy = type.instantiate()
 	enemy.global_position = spawn_position
-	get_tree().root.add_child(enemy)
+	add_child(enemy)
 	pass
 
 func _ready() -> void:

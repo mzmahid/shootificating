@@ -31,6 +31,8 @@
 [ext_resource type="Texture2D" uid="uid://bd7bpcjkhryas" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char/walk_6.png" id="29_2a3c5"]
 [ext_resource type="Texture2D" uid="uid://b580ik3c8meyw" path="res://assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char/walk_7.png" id="30_42b1b"]
 [ext_resource type="PackedScene" uid="uid://bpahujomq5f3l" path="res://scenes/weapon.tscn" id="31_wnwbv"]
+[ext_resource type="Script" uid="uid://bn7ojx2m7udwh" path="res://scripts/hearts.gd" id="32_487ah"]
+[ext_resource type="Texture2D" uid="uid://crb45flnghm3" path="res://assets/heart.png" id="32_gl8cc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iruf7"]
 radius = 8.19618
@@ -169,6 +171,27 @@ position = Vector2(-62, 88)
 
 [node name="invincible_timer" type="Timer" parent="." unique_id=226161127]
 wait_time = 5.0
+one_shot = true
+
+[node name="hearts" type="Node2D" parent="." unique_id=635407870]
+z_index = 5
+position = Vector2(0, -57)
+script = ExtResource("32_487ah")
+
+[node name="Heart" type="Sprite2D" parent="hearts" unique_id=1425105464]
+position = Vector2(-341, -457.00003)
+scale = Vector2(5.67, 5.67)
+texture = ExtResource("32_gl8cc")
+
+[node name="Heart2" type="Sprite2D" parent="hearts" unique_id=574490928]
+position = Vector2(-2, -457.00003)
+scale = Vector2(5.67, 5.67)
+texture = ExtResource("32_gl8cc")
+
+[node name="Heart3" type="Sprite2D" parent="hearts" unique_id=1571588791]
+position = Vector2(328, -457.00003)
+scale = Vector2(5.67, 5.67)
+texture = ExtResource("32_gl8cc")
 
 [connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
 [connection signal="timeout" from="invincible_timer" to="." method="_on_invincible_timer_timeout"]

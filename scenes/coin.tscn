@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://5nf6x2feiyx3"]
+
+[ext_resource type="Script" uid="uid://decpbmobqpcuj" path="res://scripts/coin.gd" id="1_i64fm"]
+[ext_resource type="Shader" uid="uid://dmaf6ih124k60" path="res://shaders/coin.gdshader" id="1_rwqht"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i64fm"]
+shader = ExtResource("1_rwqht")
+
+[sub_resource type="QuadMesh" id="QuadMesh_kahox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwqht"]
+size = Vector2(69, 72)
+
+[node name="coin" type="Area2D" unique_id=574752349]
+script = ExtResource("1_i64fm")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1953053432]
+z_index = 3
+material = SubResource("ShaderMaterial_i64fm")
+scale = Vector2(25, 25)
+mesh = SubResource("QuadMesh_kahox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=282442519]
+position = Vector2(-0.5, -2)
+shape = SubResource("RectangleShape2D_rwqht")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

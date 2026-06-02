@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cb8fwhvn2l5qq"]
 
+[ext_resource type="Script" uid="uid://dma2qotkwqsjh" path="res://scenes/button.gd" id="1_xeevv"]
+[ext_resource type="Script" uid="uid://dxkjyeq3p8jtv" path="res://scripts/final_score.gd" id="2_wqhvx"]
+
 [sub_resource type="SystemFont" id="SystemFont_0nqlu"]
 font_names = PackedStringArray("Adwaita Mono")
 font_weight = 800
@@ -20,17 +23,31 @@ offset_bottom = 649.0
 [node name="Label" type="Label" parent="." unique_id=1729964096]
 layout_mode = 0
 offset_left = 420.0
-offset_top = 212.0
+offset_top = 71.0
 offset_right = 756.0
-offset_bottom = 329.0
+offset_bottom = 188.0
 text = "Game Over"
 label_settings = SubResource("LabelSettings_xeevv")
 
 [node name="Button" type="Button" parent="." unique_id=230133813]
 layout_mode = 0
-offset_left = 514.0
-offset_top = 341.0
-offset_right = 579.0
-offset_bottom = 372.0
-scale = Vector2(2, 2)
+offset_left = 444.0
+offset_top = 320.0
+offset_right = 715.0
+offset_bottom = 392.0
+theme_override_font_sizes/font_size = 31
 text = "Restart"
+script = ExtResource("1_xeevv")
+
+[node name="final_score" type="RichTextLabel" parent="." unique_id=1782498587]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 188.0
+offset_right = 913.0
+offset_bottom = 294.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 64
+text = "Your Score: "
+script = ExtResource("2_wqhvx")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

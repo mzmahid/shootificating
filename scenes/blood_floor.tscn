@@ -3,6 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://08sqbqhp4dfk" path="res://assets/NEw pack blood/1/1_7.png" id="1_nl6jm"]
 
 [node name="blood_floor" type="Sprite2D" unique_id=1417428578]
-z_index = 3
+z_index = 2
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("1_nl6jm")

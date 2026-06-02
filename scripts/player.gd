@@ -25,16 +25,14 @@ func _ready() -> void:
 	
 func damage():
 	if is_invincible:
-		sprite.material = shader_material
 		return
+	sprite.material = shader_material
 	health -= 1
 	is_invincible = true
 	invincible_timer.start()
 
 func _physics_process(delta: float) -> void:
-		
 	if health <= 0:
-		set_physics_process(false) 
 		GameManager._game_over()
 		return
 	
